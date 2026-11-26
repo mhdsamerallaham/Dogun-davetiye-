@@ -398,7 +398,55 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      box-shadow: inset 0 0 80px rgba(255, 255, 255, .8)
+      background-image: url("dantel.png");
+      background-repeat: repeat;
+      background-position: center top;
+      background-size: 340px auto;
+      opacity: .42;
+      box-shadow: inset 0 0 90px rgba(255, 255, 255, .85)
+    }
+
+    .swan-crest {
+      width: min(176px, 54vw);
+      height: auto;
+      margin: 0 auto 8px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 16px rgba(154, 70, 104, .14))
+    }
+
+    .swan-crest-lg {
+      width: min(210px, 62vw);
+      margin: 0 auto 14px
+    }
+
+    .swan-single-icon {
+      width: 96px;
+      height: auto;
+      margin: 0 auto 8px;
+      overflow: visible;
+      filter: drop-shadow(0 6px 14px rgba(154, 70, 104, .14))
+    }
+
+    .swan-float {
+      animation: swanFloat 5.6s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    @keyframes swanFloat {
+      0%, 100% { transform: translateY(0) }
+      50% { transform: translateY(-3.5px) }
+    }
+
+    .heart-glow {
+      animation: heartPulse 4.2s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { opacity: .45; transform: scale(.96) }
+      50% { opacity: .82; transform: scale(1.06) }
     }
 
     body.locked {
@@ -2630,6 +2678,78 @@
   <!-- ===================== SHARED SVG DEFINITIONS ===================== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
+      <!-- Swan Gradients & Symbols (Single Swan + Two Swans Forming a Heart) -->
+      <linearGradient id="gSwanBody" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffffff" />
+        <stop offset=".68" stop-color="#fff8fa" />
+        <stop offset="1" stop-color="#f6d8e4" />
+      </linearGradient>
+      <radialGradient id="gHeartAura" cx=".5" cy=".5" r=".55">
+        <stop offset="0" stop-color="#ffdae7" stop-opacity=".85" />
+        <stop offset=".65" stop-color="#ffeef4" stop-opacity=".35" />
+        <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Single Graceful White Swan -->
+      <symbol id="swan-single" viewBox="0 0 110 76">
+        <g class="swan-float">
+          <!-- Soft water ripples -->
+          <ellipse cx="52" cy="65" rx="38" ry="4.5" fill="none" stroke="#e4abc0" stroke-width=".9" opacity=".7" />
+          <path d="M22 69 Q52 73 84 69" fill="none" stroke="#d58aa6" stroke-width=".75" opacity=".55" />
+          <!-- Layered tail & raised wing feathers -->
+          <path d="M16 54 C24 38 42 34 58 42 C48 44 38 50 28 57 Z" fill="#fff2f6" stroke="#cf85a1" stroke-width=".85" />
+          <path d="M20 56 C30 42 50 38 66 48 C58 58 38 62 20 56 Z" fill="url(#gSwanBody)" stroke="#c86c8e" stroke-width=".95" />
+          <!-- Elegant S-curve neck & head -->
+          <path d="M58 55 C68 53 74 44 73 32 C72 22 76 13 84 13 C90 13 94 17 92 22 C90 25 86 24 85 21 C84 18 82 18 80 21 C78 26 80 38 76 49 C72 58 64 62 50 62 C36 62 24 60 18 56 Z"
+                fill="url(#gSwanBody)" stroke="#c86c8e" stroke-width="1" stroke-linejoin="round" />
+          <!-- Delicate wing contour -->
+          <path d="M30 53 C40 46 52 46 60 51 M36 57 C45 52 54 52 62 55" fill="none" stroke="#d897b0" stroke-width=".75" stroke-linecap="round" />
+          <!-- Eye & blush beak -->
+          <circle cx="88.2" cy="17.2" r="1" fill="#4a2333" />
+          <path d="M92.5 18.2 L99 20.5 L92 21.5 Z" fill="#d989a6" stroke="#943d5e" stroke-width=".45" />
+        </g>
+      </symbol>
+
+      <!-- Two Graceful Swans Forming a Heart with Their Necks -->
+      <symbol id="swans-heart" viewBox="0 0 220 132">
+        <g class="swan-float">
+          <!-- Soft blush heart aura between the two arching necks -->
+          <path class="heart-glow" d="M110 86 C86 68 72 48 84 32 C93 20 105 26 110 38 C115 26 127 20 136 32 C148 48 134 68 110 86 Z" fill="url(#gHeartAura)" />
+          <!-- Delicate water ripples -->
+          <ellipse cx="110" cy="112" rx="76" ry="7" fill="none" stroke="#e5aec2" stroke-width="1" opacity=".75" />
+          <path d="M52 119 Q110 125 168 119" fill="none" stroke="#d58aa6" stroke-width=".8" opacity=".6" />
+          <path d="M74 125 Q110 129 146 125" fill="none" stroke="#e5aec2" stroke-width=".7" opacity=".55" />
+
+          <!-- LEFT SWAN (curving right to form left half of the heart) -->
+          <g>
+            <!-- Outer raised feathered wing -->
+            <path d="M28 96 C40 70 64 66 84 78 C72 82 58 92 42 101 Z" fill="#fff2f6" stroke="#d084a1" stroke-width=".95" />
+            <!-- Main body & graceful arched neck -->
+            <path d="M32 100 C46 78 74 74 92 88 C98 76 92 56 84 42 C76 28 84 14 96 15 C105 16 110 25 110 33 C106 27 101 24 96 25 C90 26 88 34 93 45 C100 60 106 78 100 96 C94 107 76 111 54 110 C42 109 34 105 32 100 Z"
+                  fill="url(#gSwanBody)" stroke="#c46a8c" stroke-width="1.15" stroke-linejoin="round" />
+            <!-- Inner wing feather strokes -->
+            <path d="M44 96 C58 84 74 84 86 92 M52 102 C64 94 76 94 88 99" fill="none" stroke="#d894ae" stroke-width=".85" stroke-linecap="round" />
+            <!-- Eye & beak meeting center -->
+            <circle cx="101.8" cy="24.2" r="1.2" fill="#4a2333" />
+            <path d="M105.5 26.8 L110.2 31.8 L104.2 30.2 Z" fill="#d989a6" stroke="#943d5e" stroke-width=".45" />
+          </g>
+
+          <!-- RIGHT SWAN (exact mirror forming right half of the heart) -->
+          <g transform="translate(220 0) scale(-1 1)">
+            <path d="M28 96 C40 70 64 66 84 78 C72 82 58 92 42 101 Z" fill="#fff2f6" stroke="#d084a1" stroke-width=".95" />
+            <path d="M32 100 C46 78 74 74 92 88 C98 76 92 56 84 42 C76 28 84 14 96 15 C105 16 110 25 110 33 C106 27 101 24 96 25 C90 26 88 34 93 45 C100 60 106 78 100 96 C94 107 76 111 54 110 C42 109 34 105 32 100 Z"
+                  fill="url(#gSwanBody)" stroke="#c46a8c" stroke-width="1.15" stroke-linejoin="round" />
+            <path d="M44 96 C58 84 74 84 86 92 M52 102 C64 94 76 94 88 99" fill="none" stroke="#d894ae" stroke-width=".85" stroke-linecap="round" />
+            <circle cx="101.8" cy="24.2" r="1.2" fill="#4a2333" />
+            <path d="M105.5 26.8 L110.2 31.8 L104.2 30.2 Z" fill="#d989a6" stroke="#943d5e" stroke-width=".45" />
+          </g>
+
+          <!-- Subtle inner heart outline accent & tiny blush blossom -->
+          <path d="M110 74 C96 62 90 50 96 41 C101 34 108 38 110 44 C112 38 119 34 124 41 C130 50 124 62 110 74 Z"
+                fill="none" stroke="#e4a4bc" stroke-width=".7" stroke-dasharray="2 2.2" opacity=".75" />
+        </g>
+      </symbol>
+
       <!-- Pure White & Very Light Pink (#fff2f6) Lace Gradients (NO beige) -->
       <radialGradient id="gWallBg" cx=".5" cy=".5" r=".48">
         <stop offset="0" stop-color="#ffffff" />
@@ -3038,8 +3158,10 @@
               <path class="jet" d="M136 324 Q132 330 131 348" />
               <path class="jet" d="M164 324 Q168 330 169 348" />
             </g>
-            <path d="M76 352 L76 366 Q150 386 224 366 L224 352 Q150 372 76 352Z" fill="url(#gStone)" stroke="#b89763"
+            <path d="M76 352 L76 366 Q150 386 224 366 L224 352 Q150 372 76 352Z" fill="url(#gStone)" stroke="#d58aa6"
               stroke-width=".6" />
+            <!-- Two graceful white swans forming a heart on the garden pond -->
+            <use href="#swans-heart" x="112" y="328" width="76" height="46" />
             <g fill="#c37b90" opacity=".65">
               <path d="M110 368l3-3l3 3l-3 3Z" />
               <path d="M147 373l3-3l3 3l-3 3Z" />
@@ -3164,6 +3286,9 @@
         </svg>
         <svg class="corner r" viewBox="0 0 42 42" aria-hidden="true">
           <use href="#corner" />
+        </svg>
+        <svg class="swan-crest" viewBox="0 0 220 132" aria-hidden="true">
+          <use href="#swans-heart" width="220" height="132" />
         </svg>
         <p class="kicker" data-i18n="inviteKicker">يسعدنا حضوركم</p>
         <h2 class="card-couple">
@@ -3295,8 +3420,8 @@
     <!-- ===================== 5. RSVP ===================== -->
     <section class="section" id="rsvp">
       <div class="reveal">
-        <svg class="rsvp-icon" viewBox="-26 -26 52 52" aria-hidden="true">
-          <use href="#orchid" x="-26" y="-26" width="52" height="52" />
+        <svg class="swan-single-icon" viewBox="0 0 110 76" aria-hidden="true">
+          <use href="#swan-single" width="110" height="76" />
         </svg>
         <p class="kicker" data-i18n="rsvpKicker">تأكيد الحضور</p>
         <h2 class="title gold-text" data-i18n="rsvpTitle">هل ستشاركوننا فرحتنا؟</h2>
@@ -3543,6 +3668,10 @@
         <p class="kicker" data-i18n="noticeLabel">ملاحظة لطيفة</p>
         <p data-i18n="noticeNote"></p>
       </div>
+
+      <svg class="swan-crest swan-crest-lg reveal" viewBox="0 0 220 132" aria-hidden="true">
+        <use href="#swans-heart" width="220" height="132" />
+      </svg>
 
       <svg class="closing-sprig reveal" viewBox="0 0 160 132" aria-hidden="true">
         <g class="sway">
