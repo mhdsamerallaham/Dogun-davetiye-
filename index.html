@@ -157,7 +157,7 @@ const CONFIG = {
       waYes: "السلام عليكم، سأحضر بإذن الله حفل زفاف {couple} 🤍\nالاسم: {name}\nعدد الأشخاص: {count}\nملاحظة: {note}",
       waNo: "السلام عليكم، أعتذر عن حضور حفل زفاف {couple}، مع أطيب التمنيات بالسعادة 🤍\nالاسم: {name}\nملاحظة: {note}",
       noticeLabel: "ملاحظة لطيفة",
-      noticeNote: "حفلنا مخصص للكبار فقط، ونرجو بكل محبة عدم اصطحاب الأطفال؛ شاكرين تفهمكم ومشاركتكم فرحتنا.",
+      noticeNote: "حفلنا مخصص للكبار فقط، ونرجو بكل محبة عدم اصطحاب الأطفال، علمًا بأن دخول الأطفال يقتصر على حاملي بطاقات الدخول الخاصة بهم.\nشاكرين تفهّمكم ومشاركتكم فرحتنا.",
       closingKicker: "شكرًا لكم",
       closingThanks: "نشكركم من القلب على مشاركتنا هذه الليلة الجميلة، فحضوركم يزيدها بهجة.",
       closingPrayer: "بدعواتكم…",
@@ -222,7 +222,7 @@ const CONFIG = {
       waYes: "Merhaba! {couple} düğününe katılacağım 🤍\nAd Soyad: {name}\nKişi sayısı: {count}\nNot: {note}",
       waNo: "Merhaba! Maalesef {couple} düğününe katılamayacağım. Şimdiden mutluluklar dilerim 🤍\nAd Soyad: {name}\nNot: {note}",
       noticeLabel: "Bilgilendirme",
-      noticeNote: "Düğünümüz yetişkinlere özeldir, çocuk getirmemenizi nazikçe rica ederiz. Anlayışınız ve sevincimizi paylaştığınız için teşekkür ederiz.",
+      noticeNote: "Düğünümüz yetişkinlere özeldir, çocuk getirmemenizi nazikçe rica ederiz. Çocukların girişi yalnızca kendilerine özel giriş kartı olanlarla sınırlıdır.\nAnlayışınız ve sevincimizi paylaştığınız için teşekkür ederiz.",
       closingKicker: "Teşekkürler",
       closingThanks: "Bu güzel gecemizi bizimle paylaştığınız için gönülden teşekkür ederiz.",
       closingPrayer: "Dualarınızla…",
@@ -287,7 +287,7 @@ const CONFIG = {
       waYes: "Hello! I am delighted to attend {couple}'s wedding 🤍\nName: {name}\nGuests: {count}\nNote: {note}",
       waNo: "Hello! Sadly I won't be able to attend {couple}'s wedding. Wishing you a lifetime of joy 🤍\nName: {name}\nNote: {note}",
       noticeLabel: "A Gentle Note",
-      noticeNote: "Our celebration is an adults-only evening. We kindly ask that you leave little ones at home, and we warmly thank you for your understanding.",
+      noticeNote: "Our celebration is an adults-only evening, and we kindly ask that you do not bring children, noting that entry for children is strictly limited to those with their own entry cards.\nWe warmly thank you for your understanding and for sharing in our joy.",
       closingKicker: "With Gratitude",
       closingThanks: "Thank you from the bottom of our hearts for sharing in our joy and gracing this evening with your love.",
       closingPrayer: "With your prayers…",
@@ -952,7 +952,7 @@ html[dir="rtl"] .q-ref{letter-spacing:0;text-transform:none;font-size:.94rem}
   border:1px solid rgba(197,167,112,.52);border-radius:18px;
   background:#ffffff;box-shadow:0 18px 40px -24px rgba(37,42,31,.2)
 }
-.notice-card p{color:var(--text);font-size:1rem;margin-top:8px;line-height:1.72}
+.notice-card p{color:var(--text);font-size:1rem;margin-top:8px;line-height:1.72;white-space:pre-line}
 html[dir="rtl"] .notice-card p{font-size:1.1rem}
 
 .closing-oval{
