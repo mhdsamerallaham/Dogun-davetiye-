@@ -59,6 +59,7 @@ const CONFIG = {
     locationUrl: "https://share.google/vuDSTjW7GqhlPwK4l"
   },
   whatsappNumber: WHATSAPP_NUMBER,
+  rsvpSheetUrl: "https://script.google.com/macros/s/AKfycbx3P4MzROSD1jCpFsbTkFvf9hWZOzEITjcU1i1VoSoGGyiR_ClOJPFeAGL8HSG4GDNNBQ/exec",
   defaultLang: "ar",                      // Varsayılan dil: "ar" | "tr" | "en"
   music: {
     url: "young-and-beautiful.mp3",
@@ -1612,18 +1613,49 @@ html[dir="rtl"] footer{letter-spacing:0;font-size:.9rem}
   const setCount = n => { count = clamp(n, 1, 20); $("#cVal").textContent = count; };
   $("#cMinus").addEventListener("click", () => setCount(count - 1));
   $("#cPlus").addEventListener("click", () => setCount(count + 1));
-  $("#rsvpForm").addEventListener("submit", e => {
+  let rsvpSending = false;
+  $("#rsvpForm").addEventListener("submit", async e => {
     e.preventDefault();
+    if (rsvpSending) return;
     const name = $("#fName").value.trim();
     const note = $("#fNote").value.trim();
     if (name.length < 2) { $("#fErr").textContent = T("formErr"); $("#fName").focus(); return; }
-    let tpl = T(sheetMode === "yes" ? "waYes" : "waNo");
+    rsvpSending = true;
+    const submitBtn = $("#rsvpForm button[type='submit']");
+    if (submitBtn) submitBtn.disabled = true;
+
+    const status = sheetMode === "yes" ? "yes" : "no";
+    const guestCount = status === "yes" ? String(count) : "0";
+    if (CONFIG.rsvpSheetUrl) {
+      const params = new URLSearchParams({
+        name,
+        status,
+        count: guestCount,
+        note,
+        lang
+      });
+      try {
+        await Promise.race([
+          fetch(CONFIG.rsvpSheetUrl, {
+            method: "POST",
+            mode: "no-cors",
+            body: params,
+            keepalive: true
+          }),
+          new Promise(r => setTimeout(r, 900))
+        ]);
+      } catch (_) {}
+    }
+
+    let tpl = T(status === "yes" ? "waYes" : "waNo");
     tpl = tpl.split("\n").filter(line => note || line.indexOf("{note}") === -1).join("\n");
     const msg = fill(tpl, lang, { name, note, count: String(count) });
     const raw = String(CONFIG.whatsappNumber || "");
     const num = raw.replace(/\D/g, "");
     const valid = num.length >= 10 && !/x/i.test(raw);
     const url = (valid ? "https://wa.me/" + num : "https://wa.me/") + "?text=" + encodeURIComponent(msg);
+    rsvpSending = false;
+    if (submitBtn) submitBtn.disabled = false;
     window.location.href = url;
   });
 
