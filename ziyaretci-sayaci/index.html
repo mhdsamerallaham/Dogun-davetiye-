@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Katılım Sayacı · Samer &amp; Bayan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f3ec;
+    --paper:#ffffff;
+    --ink:#2d3326;
+    --muted:#6d7264;
+    --gold:#b89452;
+    --border:rgba(184,148,82,.35);
+    --green:#2f5d3a;
+    --rose:#8c4a4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100svh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Jost",system-ui,-apple-system,sans-serif;
+  }
+  .wrap{
+    width:100%;
+    max-width:520px;
+    text-align:center;
+  }
+  .kicker{
+    font-size:.75rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:500;
+  }
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:clamp(1.9rem,6vw,2.6rem);
+    font-weight:600;
+    margin:6px 0 4px;
+    color:var(--ink);
+  }
+  .sub{
+    font-size:.9rem;
+    color:var(--muted);
+    margin-bottom:28px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+  }
+  @media (max-width:420px){
+    .grid{grid-template-columns:1fr}
+  }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:28px 20px;
+    box-shadow:0 18px 40px -28px rgba(37,42,31,.25);
+  }
+  .label{
+    font-size:.82rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .num{
+    font-family:"Cormorant Garamond",Georgia,serif;
+    font-size:clamp(2.8rem,10vw,3.8rem);
+    font-weight:700;
+    line-height:1;
+  }
+  .card.yes .num{color:var(--green)}
+  .card.no .num{color:var(--rose)}
+  .meta{
+    margin-top:10px;
+    font-size:.82rem;
+    color:var(--muted);
+    min-height:1.2em;
+  }
+  .actions{
+    margin-top:24px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+  }
+  .btn{
+    appearance:none;
+    border:1px solid var(--gold);
+    background:var(--ink);
+    color:#fff;
+    padding:10px 24px;
+    border-radius:999px;
+    font:inherit;
+    font-size:.88rem;
+    letter-spacing:.06em;
+    cursor:pointer;
+    transition:opacity .2s ease, transform .15s ease;
+  }
+  .btn:hover{opacity:.9}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.55;cursor:default}
+  .status{
+    font-size:.82rem;
+    color:var(--muted);
+    min-height:1.2em;
+  }
+  .status.err{color:var(--rose)}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">Samer &amp; Bayan · 02.01.2027</p>
+    <h1>Katılım Sayacı</h1>
+    <p class="sub">Anlık gelecek ve gelemeyecek toplamları</p>
+
+    <div class="grid">
+      <section class="card yes">
+        <p class="label">Gelecekler</p>
+        <p class="num" id="yesPeople">—</p>
+        <p class="meta" id="yesResponses"></p>
+      </section>
+
+      <section class="card no">
+        <p class="label">Gelemeyecekler</p>
+        <p class="num" id="noCount">—</p>
+        <p class="meta" id="noLabel"></p>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="refreshBtn" type="button">Yenile</button>
+      <p class="status" id="statusText">Yükleniyor…</p>
+    </div>
+  </main>
+
+<script>
+(() => {
+  const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbx3P4MzROSD1jCpFsbTkFvf9hWZOzEITjcU1i1VoSoGGyiR_ClOJPFeAGL8HSG4GDNNBQ/exec";
+
+  const yesPeopleEl = document.getElementById("yesPeople");
+  const yesResponsesEl = document.getElementById("yesResponses");
+  const noCountEl = document.getElementById("noCount");
+  const noLabelEl = document.getElementById("noLabel");
+  const statusEl = document.getElementById("statusText");
+  const refreshBtn = document.getElementById("refreshBtn");
+
+  async function loadCounts() {
+    refreshBtn.disabled = true;
+    statusEl.className = "status";
+    statusEl.textContent = "Güncelleniyor…";
+    try {
+      const res = await fetch(SHEET_API_URL + "?t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      if (typeof data.attendingPeople !== "number") throw new Error("Invalid data");
+
+      yesPeopleEl.textContent = data.attendingPeople;
+      yesResponsesEl.textContent = data.attendingResponses + " yanıt (toplam kişi)";
+      noCountEl.textContent = data.notAttending;
+      noLabelEl.textContent = "katılamayacak yanıt";
+
+      const now = new Date();
+      const time = now.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      statusEl.textContent = "Son güncelleme: " + time;
+    } catch (err) {
+      statusEl.className = "status err";
+      statusEl.textContent = "Veri okunamadı. Apps Script içinde doGet fonksiyonunun yayınlandığından emin olun.";
+    } finally {
+      refreshBtn.disabled = false;
+    }
+  }
+
+  refreshBtn.addEventListener("click", loadCounts);
+  loadCounts();
+})();
+</script>
+</body>
+</html>

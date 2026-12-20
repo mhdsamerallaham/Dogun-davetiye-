@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/ziyaret%C3%A7i-sayaci", "destination": "/ziyaretci-sayaci/index.html" },
+    { "source": "/ziyaret%C3%A7i-sayaci/", "destination": "/ziyaretci-sayaci/index.html" },
+    { "source": "/ziyaretçi-sayaci", "destination": "/ziyaretci-sayaci/index.html" },
+    { "source": "/ziyaretçi-sayaci/", "destination": "/ziyaretci-sayaci/index.html" },
+    { "source": "/ziyaretci-sayaci", "destination": "/ziyaretci-sayaci/index.html" },
+    { "source": "/ziyaretci-sayaci/", "destination": "/ziyaretci-sayaci/index.html" }
+  ]
+}
